@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Jussara Alves | Neuropsicóloga em Araras-SP | Psicoterapia, Avaliação e Reabilitação Neuropsicológica</title>
+  <meta name="description" content="Jussara Alves, Neuropsicóloga CRP 06/138589 em Araras-SP. Psicoterapia infantil e adultos, Avaliação e Reabilitação Neuropsicológica. Agende sua consulta." />
+  <meta name="keywords" content="neuropsicóloga Araras SP, psicoterapia Araras, avaliação neuropsicológica, reabilitação neuropsicológica, psicoterapia infantil, psicoterapia adultos, Jussara Alves neuropsicóloga" />
+  <meta name="author" content="Jussara Alves" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jussara Alves | Neuropsicóloga em Araras-SP" />
+  <meta property="og:description" content="Psicoterapia, Avaliação e Reabilitação Neuropsicológica em Araras-SP. Atendimento infantil e adultos." />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Psychologist",
+    "name": "Jussara Alves",
+    "description": "Neuropsicóloga com atendimento em Psicoterapia, Avaliação e Reabilitação Neuropsicológica para crianças, adolescentes e adultos em Araras-SP.",
+    "telephone": "+5519999527784",
+    "address": [
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua América, 76, Centro",
+        "addressLocality": "Araras",
+        "addressRegion": "SP",
+        "postalCode": "13600100",
+        "addressCountry": "BR"
+      },
+      {
+        "@type": "PostalAddress",
+        "streetAddress": "R. Ferdinando Delamain, 264 - Centro",
+        "addressLocality": "Araras",
+        "addressRegion": "SP",
+        "postalCode": "13600-073",
+        "addressCountry": "BR"
+      }
+    ],
+    "areaServed": ["Araras", "São Paulo", "Brasil"],
+    "availableService": [
+      {"@type": "MedicalProcedure", "name": "Avaliação Neuropsicológica"},
+      {"@type": "MedicalProcedure", "name": "Reabilitação Neuropsicológica"},
+      {"@type": "MedicalProcedure", "name": "Psicoterapia Infantil"},
+      {"@type": "MedicalProcedure", "name": "Psicoterapia Adultos"}
+    ],
+    "sameAs": "https://www.instagram.com/jussaraalvesneuropsicologia/"
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Paleta extraída do logotipo Jussara Alves */
+      --wine:        #7a2d3e;   /* vinho escuro — acento principal */
+      --wine-mid:    #9e3f52;   /* vinho médio */
+      --rose:        #c9797a;   /* rosa antigo — herdado */
+      --rose-light:  #e8b4b5;
+      --rose-pale:   #f5e6e6;
+      --blush:       #f9f0f0;
+      --cream:       #fdf8f4;
+      --warm-white:  #fffaf8;
+      --text-dark:   #3a2020;
+      --text-mid:    #6b4444;
+      --text-soft:   #9c7070;
+      --border:      rgba(122,45,62,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: .4;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(38px);
+      transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left  { opacity: 0; transform: translateX(-38px); transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1); }
+    .reveal-left.visible { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(38px);  transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1); }
+    .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* ── HERO / SOBRE ── */
+    #sobre {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    /* blob de fundo com cor vinho */
+    #sobre::after {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      right: -120px; top: -140px;
+      background: radial-gradient(ellipse at 60% 40%, rgba(198,130,144,0.45) 0%, var(--rose-pale) 55%, transparent 80%);
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+      animation: blobFloat 12s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+    @keyframes blobFloat {
+      0%   { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; transform: rotate(-3deg) scale(1); }
+      100% { border-radius: 40% 60% 30% 70% / 60% 40% 50% 50%; transform: rotate(3deg) scale(1.05); }
+    }
+
+    /* ── PHOTO SIDE — logo no lugar da foto ── */
+    .hero-photo-col {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 40px 60px 60px;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 360px;
+      height: 420px;
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -14px -14px 14px 14px;
+      border: 2px solid var(--rose-light);
+      border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+      animation: framePulse 6s ease-in-out infinite alternate;
+    }
+    @keyframes framePulse {
+      0%   { border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%; }
+      100% { border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%; }
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+      animation: imgShape 6s ease-in-out infinite alternate;
+      box-shadow: 0 30px 80px rgba(122,45,62,.18), 0 4px 20px rgba(122,45,62,.12);
+    }
+    @keyframes imgShape {
+      0%   { border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%; }
+      100% { border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%; }
+    }
+
+    /* floating petals */
+    .petal {
+      position: absolute;
+      width: 18px; height: 18px;
+      background: var(--wine-mid);
+      border-radius: 50% 0 50% 0;
+      opacity: .25;
+      animation: petalDrift 8s ease-in-out infinite;
+    }
+    .petal:nth-child(1) { top: 8%; left: 5%;  animation-delay: 0s;   transform: rotate(30deg); }
+    .petal:nth-child(2) { top: 80%; left: 15%; animation-delay: 2s;  transform: rotate(70deg); width:12px; height:12px; }
+    .petal:nth-child(3) { top: 50%; right: 2%; animation-delay: 4s;  transform: rotate(140deg); }
+    @keyframes petalDrift {
+      0%, 100% { transform: translateY(0) rotate(30deg); }
+      50%       { transform: translateY(-14px) rotate(50deg); }
+    }
+
+    /* ── TEXT SIDE ── */
+    .hero-text-col {
+      position: relative;
+      z-index: 2;
+      padding: 80px 60px 80px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--rose-pale);
+      color: var(--wine);
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      width: fit-content;
+    }
+    .tag-pill::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--wine);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-dark);
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--wine);
+    }
+
+    .subtitle {
+      font-size: .95rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      max-width: 440px;
+    }
+
+    .btn-agendar {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--wine);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      padding: 16px 36px;
+      border-radius: 100px;
+      text-decoration: none;
+      width: fit-content;
+      box-shadow: 0 8px 32px rgba(122,45,62,.35);
+      transition: transform .25s, box-shadow .25s, background .25s;
+    }
+    .btn-agendar:hover {
+      background: var(--wine-mid);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(122,45,62,.42);
+    }
+    .btn-agendar svg { flex-shrink: 0; }
+
+    .location-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .82rem;
+      color: var(--text-soft);
+    }
+    .location-badge svg { color: var(--wine); }
+
+    /* ── DIVIDER ── */
+    .wavy-divider {
+      width: 100%;
+      line-height: 0;
+      background: var(--cream);
+    }
+    .wavy-divider svg { display: block; }
+
+    /* ── SECTION BASE ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+
+    .section-label {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 36px;
+    }
+    .section-title em { font-style: italic; color: var(--wine); }
+
+    /* ── SOBRE MIM ── */
+    #sobre-mim { background: var(--warm-white); }
+
+    .sobre-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .sobre-text p {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .sobre-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .highlight-card {
+      background: var(--blush);
+      border-left: 3px solid var(--wine-mid);
+      border-radius: 0 16px 16px 0;
+      padding: 20px 24px;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .highlight-card:hover {
+      transform: translateX(6px);
+      box-shadow: -4px 0 20px rgba(122,45,62,.12);
+    }
+    .highlight-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--wine);
+      margin-bottom: 6px;
+    }
+    .highlight-card p {
+      font-size: .85rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* ── SERVIÇOS (ex-TEMAS) ── */
+    #temas { background: var(--blush); }
+
+    .temas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .tema-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 22px;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      cursor: default;
+    }
+    .tema-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 50px rgba(122,45,62,.12);
+      border-color: var(--wine-mid);
+    }
+    .tema-icon {
+      width: 40px; height: 40px;
+      background: var(--rose-pale);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+    .tema-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .tema-card p {
+      font-size: .82rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    /* ── ATENDIMENTO ── */
+    #atendimento { background: var(--cream); }
+
+    .atend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 28px;
+    }
+
+    .atend-card {
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 40px 36px;
+      background: var(--warm-white);
+      position: relative;
+      overflow: hidden;
+      transition: transform .35s, box-shadow .35s;
+    }
+    .atend-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 70px rgba(122,45,62,.13);
+    }
+    .atend-card::before {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      right: -60px; bottom: -60px;
+      background: radial-gradient(circle, var(--rose-pale) 0%, transparent 70%);
+    }
+    .atend-card .icon-big {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+    }
+    .atend-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+    .atend-card p {
+      font-size: .9rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ── CTA ── */
+    #cta {
+      background: linear-gradient(135deg, var(--wine) 0%, var(--wine-mid) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cta::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255,255,255,.08) 0%, transparent 70%);
+    }
+    #cta .section-inner { position: relative; z-index: 1; }
+
+    #cta .section-title { color: #fff; }
+    #cta .section-title em { color: rgba(255,255,255,.7); font-style: normal; }
+    #cta p { color: rgba(255,255,255,.85); margin-bottom: 40px; font-size: 1rem; line-height: 1.7; }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: var(--wine);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 500;
+      padding: 18px 44px;
+      border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 10px 40px rgba(0,0,0,.15);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-white:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 50px rgba(0,0,0,.22);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,.55);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: .8rem;
+      line-height: 1.8;
+    }
+    footer a {
+      color: var(--rose-light);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── PRIVACY MODAL ── */
+    .privacy-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(58,20,20,.6);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .privacy-overlay.open { display: flex; }
+    .privacy-box {
+      background: var(--warm-white);
+      border-radius: 24px;
+      padding: 48px 44px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .privacy-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+    .privacy-box p, .privacy-box li {
+      font-size: .9rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+    .privacy-box ul { padding-left: 20px; }
+    .privacy-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: var(--rose-pale);
+      border: none;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--wine);
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .privacy-close:hover { background: var(--rose-light); }
+
+    /* ── ESPAÇO FÍSICO ── */
+    #espaco { background: var(--warm-white); }
+
+    .espaco-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+
+    .espaco-featured {
+      grid-column: 1 / -1;
+    }
+
+    .espaco-img {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: var(--rose-pale);
+    }
+    .espaco-featured .espaco-img { border-radius: 24px; height: 420px; }
+    .espaco-img:not(.espaco-featured .espaco-img) { height: 260px; }
+
+    .espaco-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s cubic-bezier(.22,1,.36,1);
+    }
+    .espaco-img:hover img { transform: scale(1.04); }
+
+    .espaco-img .img-label {
+      position: absolute;
+      bottom: 16px; left: 16px;
+      background: rgba(58,20,20,.55);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: .75rem;
+      letter-spacing: .08em;
+      padding: 5px 14px;
+      border-radius: 100px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .3s, transform .3s;
+    }
+    .espaco-img:hover .img-label { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      #sobre {
+        grid-template-columns: 1fr;
+        min-height: unset;
+        height: auto;
+      }
+
+      .hero-photo-col {
+        order: -1;
+        padding: 48px 24px 24px;
+        min-height: unset;
+      }
+      .hero-text-col {
+        order: 1;
+        padding: 24px 24px 56px;
+        gap: 20px;
+      }
+
+      .photo-frame { width: 260px; height: 280px; }
+      .photo-frame::before { inset: -10px -10px 10px 10px; }
+
+      #sobre::after { width: 320px; height: 320px; right: -60px; top: -40px; }
+
+      h1 { font-size: 2rem; }
+
+      .sobre-body    { grid-template-columns: 1fr; gap: 36px; }
+      .atend-grid    { grid-template-columns: 1fr; }
+      .section-inner { padding: 60px 20px; }
+
+      /* Espaço físico mobile */
+      .espaco-grid { grid-template-columns: 1fr !important; }
+      .espaco-featured { grid-column: 1 !important; }
+
+      .temas-grid { grid-template-columns: 1fr 1fr; }
+
+      .privacy-box { padding: 36px 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .temas-grid { grid-template-columns: 1fr; }
+      .photo-frame { width: 210px; height: 230px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     HERO — SOBRE
+══════════════════════════════════ -->
+<section id="sobre" aria-label="Apresentação">
+
+  <!-- LOGO (esquerda no desktop, topo no mobile) -->
+  <div class="hero-photo-col reveal-left">
+    <div class="photo-frame">
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <img src="perfil.webp" alt="Jussara Alves - Neuropsicóloga em Araras SP" />
+    </div>
+  </div>
+
+  <!-- TEXT (direita no desktop) -->
+  <div class="hero-text-col reveal-right">
+    <span class="tag-pill">Neuropsicóloga · CRP 06/138589</span>
+
+    <h1>
+      Olá, sou<br/>
+      <em>Jussara Alves</em><br/>
+      Psicologia &amp; Neuropsicologia
+    </h1>
+
+    <p class="subtitle">
+      Auxiliando você por meio da Psicoterapia, Avaliação e Reabilitação Neuropsicológica — 
+      atendimento para crianças, adolescentes e adultos em Araras-SP.
+    </p>
+
+    <div class="location-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      Araras-SP &nbsp;·&nbsp; Centro
+    </div>
+
+    <a class="btn-agendar"
+       href="https://wa.me/5519999527784"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Entrar em contato com Jussara Alves pelo WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+      </svg>
+      Fale Comigo
+    </a>
+  </div>
+</section>
+
+
+
+<!-- ══════════════════════════════════
+     SOBRE MIM
+══════════════════════════════════ -->
+<section id="sobre-mim" aria-label="Sobre Jussara Alves">
+  <div class="section-inner">
+    <p class="section-label reveal">Um pouco sobre mim</p>
+    <h2 class="section-title reveal">Cuidando da sua <em>saúde mental</em><br/>com ciência e acolhimento</h2>
+
+    <div class="sobre-body">
+      <div class="sobre-text reveal-left">
+        <p>
+          Me chamo Jussara Alves, sou Neuropsicóloga (CRP 06/138589), com atuação em Psicoterapia, 
+          Avaliação e Reabilitação Neuropsicológica.
+        </p>
+        <p>
+          Atendo crianças, adolescentes e adultos, oferecendo um espaço seguro e humanizado para 
+          compreender o funcionamento do cérebro e da mente — e transformar essa compreensão em 
+          qualidade de vida.
+        </p>
+        <p>
+          A Neuropsicologia me permite ir além da escuta: avalio, identifico e reabilito funções 
+          cognitivas, sempre respeitando a singularidade de cada pessoa que acompanho.
+        </p>
+      </div>
+
+      <div class="sobre-highlights reveal-right">
+        <div class="highlight-card">
+          <h4>🧠 Neuropsicologia Clínica</h4>
+          <p>Avaliação e reabilitação de funções cognitivas como memória, atenção, linguagem e funções executivas.</p>
+        </div>
+        <div class="highlight-card">
+          <h4>🌿 Psicoterapia Acolhedora</h4>
+          <p>Atendimento infantil e adulto com escuta cuidadosa, em um espaço seguro e sem julgamentos.</p>
+        </div>
+        <div class="highlight-card">
+          <h4>📍 Presencial · Araras-SP</h4>
+          <p>Duas unidades no Centro de Araras, com ambiente confortável e reservado para seu cuidado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SERVIÇOS
+══════════════════════════════════ -->
+<section id="temas" aria-label="Serviços oferecidos">
+  <div class="section-inner">
+    <p class="section-label reveal">O que ofereço</p>
+    <h2 class="section-title reveal">Serviços em <em>Psicologia</em> e Neuropsicologia</h2>
+
+    <div class="temas-grid">
+      <div class="tema-card reveal">
+        <div class="tema-icon">🔬</div>
+        <h4>Avaliação Neuropsicológica</h4>
+        <p>Processo diagnóstico que investiga o funcionamento cognitivo — memória, atenção, linguagem, funções executivas — para orientar intervenções precisas e personalizadas.</p>
+      </div>
+      <div class="tema-card reveal">
+        <div class="tema-icon">🧩</div>
+        <h4>Reabilitação Neuropsicológica</h4>
+        <p>Conjunto de técnicas e estratégias para recuperar, compensar ou desenvolver funções cognitivas afetadas por lesões, doenças ou condições do neurodesenvolvimento.</p>
+      </div>
+      <div class="tema-card reveal">
+        <div class="tema-icon">🧒</div>
+        <h4>Psicoterapia Infantil</h4>
+        <p>Espaço terapêutico para crianças expressarem sentimentos, superarem desafios emocionais e desenvolverem habilidades socioemocionais com apoio especializado.</p>
+      </div>
+      <div class="tema-card reveal">
+        <div class="tema-icon">🙋</div>
+        <h4>Psicoterapia para Adultos</h4>
+        <p>Acompanhamento terapêutico para questões emocionais, comportamentais e existenciais — um espaço seguro para se conhecer e crescer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ATENDIMENTO
+══════════════════════════════════ -->
+<section id="atendimento" aria-label="Público atendido">
+  <div class="section-inner">
+    <p class="section-label reveal">Para quem atendo</p>
+    <h2 class="section-title reveal">Cuidado para <em>todas as idades</em></h2>
+
+    <div class="atend-grid">
+      <div class="atend-card reveal-left">
+        <div class="icon-big">👶</div>
+        <h3>Crianças</h3>
+        <p>Atendimento especializado para os primeiros anos de vida e idade escolar, com foco no desenvolvimento saudável cognitivo e emocional.</p>
+      </div>
+      <div class="atend-card reveal">
+        <div class="icon-big">🧑</div>
+        <h3>Adolescentes</h3>
+        <p>Suporte psicológico e neuropsicológico para os desafios da adolescência — identidade, aprendizado, emoções e relações sociais.</p>
+      </div>
+      <div class="atend-card reveal-right">
+        <div class="icon-big">🙋</div>
+        <h3>Adultos</h3>
+        <p>Psicoterapia e avaliação neuropsicológica para adultos em diferentes fases da vida, promovendo bem-estar e qualidade de vida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ESPAÇO FÍSICO
+══════════════════════════════════ -->
+<section id="espaco" aria-label="Estrutura física do consultório">
+  <div class="section-inner">
+    <p class="section-label reveal">Onde acontece</p>
+    <h2 class="section-title reveal">Um espaço pensado para <em>acolher</em> você</h2>
+    <p class="reveal" style="color:var(--text-mid);font-size:.95rem;line-height:1.75;max-width:600px;margin-bottom:48px;">
+      O consultório foi criado para ser um lugar de conforto e tranquilidade — um ambiente seguro onde você pode ser você mesmo, sem julgamentos.
+    </p>
+
+    <div class="espaco-grid">
+      <!-- foto principal: sala de atendimento -->
+      <div class="espaco-featured reveal">
+        <div class="espaco-img">
+          <img src="est1.webp" alt="Sala de atendimento - consultório Jussara Alves em Araras SP" loading="lazy" />
+          <span class="img-label">Sala de atendimento</span>
+        </div>
+      </div>
+
+      <!-- fotos menores -->
+      <div class="espaco-img reveal-left">
+        <img src="est3.webp" alt="Vista interna do consultório" loading="lazy" />
+        <span class="img-label">Acesso ao jardim</span>
+      </div>
+      <div class="espaco-img reveal-right">
+        <img src="est2.webp" alt="Espaço externo do consultório" loading="lazy" />
+        <span class="img-label">Espaço externo</span>
+      </div>
+
+      <div class="espaco-img reveal-left" style="grid-column: 1 / -1; height: 300px;">
+        <img src="est4.webp" alt="Entrada do consultório" loading="lazy" />
+        <span class="img-label">Entrada</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CTA
+══════════════════════════════════ -->
+<section id="cta" aria-label="Entrar em contato">
+  <div class="section-inner">
+    <p class="section-label reveal" style="color:rgba(255,255,255,.7)">Próximo passo</p>
+    <h2 class="section-title reveal">Que tal uma <em>primeira conversa</em>?</h2>
+    <p class="reveal">
+      Dar o primeiro passo pode ser difícil — mas você não precisa fazer isso sozinho(a).<br/>
+      Entre em contato e agende sua consulta de forma simples e rápida.
+    </p>
+    <a class="btn-white reveal"
+       href="https://wa.me/5519999527784"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Entrar em contato pelo WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+      </svg>
+      Fale pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer>
+  <p>© <span id="year"></span> Jussara Alves &nbsp;|&nbsp; Psicologia &amp; Neuropsicologia &nbsp;|&nbsp; Araras-SP</p>
+  <p>CRP 06/138589 &nbsp;|&nbsp; (19) 99952-7784</p>
+  <p style="margin-top:10px;">
+    <a href="https://www.instagram.com/jussaraalvesneuropsicologia/" target="_blank" rel="noopener noreferrer">
+      @jussaraalvesneuropsicologia
+    </a>
+  </p>
+  <p style="margin-top:12px">
+    <button onclick="document.getElementById('privacyModal').classList.add('open')"
+            style="background:none;border:none;color:var(--rose-light);cursor:pointer;font-size:.8rem;text-decoration:underline">
+      Política de Privacidade
+    </button>
+  </p>
+</footer>
+
+<!-- ══════════════════════════════════
+     POLÍTICA DE PRIVACIDADE (modal)
+══════════════════════════════════ -->
+<div id="privacyModal" class="privacy-overlay" role="dialog" aria-modal="true" aria-label="Política de Privacidade">
+  <div class="privacy-box">
+    <button class="privacy-close" onclick="document.getElementById('privacyModal').classList.remove('open')" aria-label="Fechar">✕</button>
+    <h2>Política de Privacidade</h2>
+
+    <p><strong>Última atualização:</strong> maio de 2025</p>
+
+    <p>Esta Política de Privacidade descreve como Jussara Alves ("nós", "nosso") coleta, usa e protege suas informações pessoais ao utilizar este site.</p>
+
+    <p><strong>1. Informações coletadas</strong></p>
+    <ul>
+      <li>Dados fornecidos voluntariamente ao entrar em contato (nome, e-mail, telefone).</li>
+      <li>Dados de navegação coletados por cookies analíticos de forma anonimizada.</li>
+    </ul>
+
+    <p><strong>2. Uso das informações</strong></p>
+    <ul>
+      <li>Responder solicitações de agendamento e dúvidas.</li>
+      <li>Melhorar a experiência do site por meio de análises estatísticas.</li>
+    </ul>
+
+    <p><strong>3. Sigilo profissional</strong></p>
+    <p>Todo conteúdo compartilhado em sessões terapêuticas é protegido pelo sigilo profissional, conforme o Código de Ética do Psicólogo (CFP) e a LGPD (Lei 13.709/2018).</p>
+
+    <p><strong>4. Compartilhamento</strong></p>
+    <p>Não vendemos nem compartilhamos dados pessoais com terceiros, exceto quando exigido por lei ou por determinação ética do CFP.</p>
+
+    <p><strong>5. Cookies</strong></p>
+    <p>Utilizamos cookies de análise para entender o comportamento de navegação de forma anônima. Você pode recusar cookies nas configurações do seu navegador.</p>
+
+    <p><strong>6. Seus direitos (LGPD)</strong></p>
+    <ul>
+      <li>Acesso, correção ou exclusão dos seus dados.</li>
+      <li>Revogação de consentimento a qualquer momento.</li>
+      <li>Portabilidade dos dados.</li>
+    </ul>
+
+    <p><strong>7. Contato</strong></p>
+    <p>Para exercer seus direitos ou tirar dúvidas, entre em contato pelo WhatsApp: (19) 99952-7784.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SCRIPTS
+══════════════════════════════════ -->
+<script>
+  /* Year */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Scroll reveal */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* Close privacy modal on overlay click */
+  document.getElementById('privacyModal').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+</script>
+</body>
+</html>
